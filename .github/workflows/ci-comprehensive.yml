@@ -21,7 +21,7 @@ env:
 jobs:
   code-quality:
     name: Code Quality & Linting
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -77,20 +77,20 @@ jobs:
           echo "::endgroup::"
 
   test:
-    name: Testing (${{ matrix.os }}, ${{ matrix.python-version }})
+    name: Testing (${{ matrix.os }}, Python ${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
     needs: code-quality
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python-version: "3.9"
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python-version: "3.10"
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python-version: "3.11"
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             python-version: "3.12"
           - os: windows-latest
             python-version: "3.12"
@@ -173,7 +173,7 @@ jobs:
           echo "::endgroup::"
 
       - name: Upload coverage to Codecov
-        if: matrix.python-version == '3.12' && matrix.os == 'ubuntu-latest'
+        if: matrix.python-version == '3.12' && matrix.os == 'ubuntu-24.04'
         uses: codecov/codecov-action@v5
         with:
           files: ./coverage.xml
@@ -183,7 +183,7 @@ jobs:
 
   build:
     name: Build & Package
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [code-quality, test]
 
     steps:
@@ -229,7 +229,7 @@ jobs:
 
   security:
     name: Security & Compliance
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: code-quality
 
     steps:
@@ -277,7 +277,7 @@ jobs:
 
   deploy:
     name: Deploy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [code-quality, test, build, security]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
 
@@ -303,7 +303,7 @@ jobs:
 
   notify:
     name: Notification & Reporting
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [code-quality, test, build, security, deploy]
     if: always()
 
