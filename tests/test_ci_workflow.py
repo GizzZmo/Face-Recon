@@ -41,6 +41,15 @@ def test_workflow_files_exist():
     comprehensive_workflow = os.path.join(workflows_dir, "ci-comprehensive.yml")
     assert os.path.exists(comprehensive_workflow)
 
+    codeql_workflow = os.path.join(workflows_dir, "codeql.yml")
+    assert os.path.exists(codeql_workflow)
+
+    with open(codeql_workflow, "r") as f:
+        codeql_content = f.read()
+
+    assert "language: python" in codeql_content
+    assert "language: swift" not in codeql_content
+
 
 def test_requirements_txt_format():
     """Test that requirements.txt is properly formatted"""
