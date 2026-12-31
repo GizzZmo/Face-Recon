@@ -77,7 +77,7 @@ jobs:
           echo "::endgroup::"
 
   test:
-    name: Testing (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    name: Testing (${{ matrix.os }}, ${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}
     needs: code-quality
     strategy:
